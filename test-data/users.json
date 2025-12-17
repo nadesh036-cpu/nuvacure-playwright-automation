@@ -1,0 +1,17 @@
+{
+  "doctor": {
+    "email": "dr.ban@nuvacure.com",
+    "password": "admin@123",
+    "portal": "Doctor Portal"
+  },
+  "bayAdmin": {
+    "email": "madmin@nuvacure.com",
+    "password": "admin@123",
+    "portal": "Bay Admin Portal"
+  },
+  "invalid": {
+    "email": "madqweern@nuvacure.com",
+    "password": "admin@123"
+    
+  }
+}
