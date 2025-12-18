@@ -1,31 +1,29 @@
 // @ts-check
-const { devices } = require('@playwright/test');
+const { defineConfig, devices } = require('@playwright/test');
 
-const config = {
+module.exports = defineConfig({
   testDir: './tests',
-  retries :0,
-  
-  /* Maximum time one test can run for. */
   timeout: 30 * 1000,
-  expect: {
-  
-    timeout: 5000
-  },
-  
-  reporter: 'html',
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  retries: process.env.CI ? 2 : 0,
+
+  reporter: [
+    ['list'],
+    ['html', { open: 'never' }]
+  ],
+
   use: {
-
-    browserName : 'chromium',
-    headless : false,
-    screenshot : 'only-on-failure',
-    trace : 'on',//off,on
-    
-    
-    
+    baseURL: 'https://nuvacure.vercel.app',
+    headless: true,              // ✅ REQUIRED FOR CI
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    trace: 'on-first-retry',
   },
 
-
-};
-
-module.exports = config;
+  projects: [
+    {
+      name: 'Chromium',
+      use: { ...devices['Desktop Chrome'] },
+    }
+    // You can add Firefox/WebKit later
+  ],
+});

@@ -18,3 +18,4 @@ nightly_playwright_tests:
 
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
+
