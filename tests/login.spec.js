@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import users from "../test-data/users.json";
 
-test("Verify Login page UI elements", async ({ page }) => {
+test("@smoke Verify Login page UI elements", async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.goto();
 
@@ -15,7 +15,7 @@ test("Verify Login page UI elements", async ({ page }) => {
   await expect(page).toHaveURL(/forgot-password/);
 });
 
-test("Verify invalid login shows error", async ({ page }) => {
+test("@smoke Verify invalid login shows error", async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.goto();
 

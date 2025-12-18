@@ -3,7 +3,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { DashboardPage } from "../pages/DashboardPage";
 import users from "../test-data/users.json";
 
-test("Verify Doctor Dashboard elements", async ({ page }) => {
+test("@regression Verify Doctor Dashboard elements", async ({ page }) => {
   const loginPage = new LoginPage(page);
   const dashboard = new DashboardPage(page);
 
@@ -18,7 +18,7 @@ test("Verify Doctor Dashboard elements", async ({ page }) => {
   await dashboard.verifyDoctorLinks();
 });
 
-test("Verify Bay Admin Dashboard elements", async ({ page }) => {
+test("@regression Verify Bay Admin Dashboard elements", async ({ page }) => {
   const loginPage = new LoginPage(page);
   const dashboard = new DashboardPage(page);
 
