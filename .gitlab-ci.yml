@@ -1,21 +1,42 @@
 stages:
-  - test
+  - smoke
+  - regression
 
-nightly_playwright_tests:
-  stage: test
+variables:
+  PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
+
+# ===============================
+# SMOKE TESTS
+# ===============================
+smoke_tests:
+  stage: smoke
   image: mcr.microsoft.com/playwright:v1.43.0-jammy
-
   script:
     - npm ci
     - npx playwright install --with-deps
-    - npx playwright test
-
+    - npx playwright test --grep @smoke --reporter=html
+    - export TEST_TYPE=SMOKE
+    - node send-report-email.js
   artifacts:
-    when: always
     paths:
       - playwright-report/
-    expire_in: 7 days
+    when: always
+  allow_failure: false
 
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "schedule"
-
+# ===============================
+# REGRESSION TESTS
+# ===============================
+regression_tests:
+  stage: regression
+  image: mcr.microsoft.com/playwright:v1.43.0-jammy
+  script:
+    - npm ci
+    - npx playwright install --with-deps
+    - npx playwright test --grep @regression --reporter=html
+    - export TEST_TYPE=REGRESSION
+    - node send-report-email.js
+  artifacts:
+    paths:
+      - playwright-report/
+    when: always
+  allow_failure: false

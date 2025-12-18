@@ -7,7 +7,9 @@
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
     "test:codegen": "npx playwright codegen",
-    "install:browsers": "npx playwright install"
+    "install:browsers": "npx playwright install",
+    "test:smoke": "npx playwright test --grep @smoke --reporter=html",
+    "test:regression": "npx playwright test --grep @regression --reporter=html"
   },
   "keywords": [],
   "author": "",
@@ -15,5 +17,8 @@
   "devDependencies": {
     "@playwright/test": "^1.57.0",
     "@types/node": "^25.0.2"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.11"
   }
 }
