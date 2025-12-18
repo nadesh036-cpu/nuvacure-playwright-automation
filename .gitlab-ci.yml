@@ -1,0 +1,20 @@
+stages:
+  - test
+
+nightly_playwright_tests:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.43.0-jammy
+
+  script:
+    - npm ci
+    - npx playwright install --with-deps
+    - npx playwright test
+
+  artifacts:
+    when: always
+    paths:
+      - playwright-report/
+    expire_in: 7 days
+
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
